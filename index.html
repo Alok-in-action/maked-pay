@@ -1,0 +1,2208 @@
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Makes'D - Shawarmas & More</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        .image-mask {
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-300 antialiased selection:bg-yellow-500/30 selection:text-yellow-200">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 relative">
+            <!-- Quick Links Menu (Left side) -->
+            <div id="quickLinksMenu" class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2">
+                <!-- Menu Items (Hidden by default) -->
+                <div id="quickLinksItems"
+                    class="absolute top-full mt-4 left-0 flex flex-col bg-zinc-900/95 backdrop-blur-2xl border border-zinc-800 rounded-2xl p-1.5 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 transform scale-95 min-w-[220px]">
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/919669710806" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="message-circle"
+                            class="w-5 h-5 text-green-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">WhatsApp</span>
+                    </a>
+
+                    <!-- Call -->
+                    <a href="tel:+919669710806"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="phone"
+                            class="w-5 h-5 text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">Call Us</span>
+                    </a>
+
+                    <!-- Gmail -->
+                    <a href="mailto:makesdbytanmay@gmail.com"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="mail"
+                            class="w-5 h-5 text-red-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">Email</span>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/makes.delicious?igsh=b2dqamg0Nmx4bHlz" target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="instagram"
+                            class="w-5 h-5 text-pink-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">Instagram</span>
+                    </a>
+
+                    <!-- Google Review -->
+                    <a href="https://g.page/r/CRxkx3HdRWY9EBM/review" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="star"
+                            class="w-5 h-5 text-yellow-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">Review Us</span>
+                    </a>
+
+                    <!-- Zomato -->
+                    <a href="https://zomato.onelink.me/xqzv/b5khygym" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-zinc-800/50 transition-all group">
+                        <i data-lucide="shopping-bag"
+                            class="w-5 h-5 text-orange-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-zinc-300 group-hover:text-white">Order on Zomato</span>
+                    </a>
+                </div>
+
+                <!-- Toggle Button -->
+                <button id="quickLinksToggle" onclick="toggleQuickLinks()"
+                    class="flex items-center justify-center w-12 h-12 bg-yellow-500 hover:bg-yellow-600 text-black rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Centered Logo -->
+            <div class="flex justify-center items-center">
+                <img src="logo removed.png" alt="Makes'D Shawarma Logo" class="h-24 sm:h-32 w-auto object-contain">
+            </div>
+
+            <!-- Cart Button (Absolute positioned to right) -->
+            <button onclick="toggleCart()"
+                class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex items-center gap-2 sm:gap-3 bg-yellow-500 hover:bg-yellow-600 border border-yellow-600 text-black rounded-full shadow-lg hover:shadow-xl transition-all duration-300 px-4 py-2 sm:px-5 sm:py-3 group">
+                <i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0"></i>
+                <span class="font-semibold text-xs sm:text-sm whitespace-nowrap">Cart</span>
+                <span id="cartBadge"
+                    class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center hidden">0</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-48 pb-16 lg:pt-64 lg:pb-32 overflow-hidden px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-4xl opacity-20 pointer-events-none">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-yellow-500/0 via-yellow-500/30 to-yellow-500/0 blur-3xl rounded-full mix-blend-screen">
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1
+                class="text-4xl sm:text-5xl lg:text-7xl font-semibold text-white tracking-tight mb-6 sm:mb-8 leading-[1.1]">
+                Welcome to Makes'D <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-500">The Ultimate
+                    Shawarma Experience</span>
+            </h1>
+
+            <div class="text-left max-w-3xl mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-white mb-4">Why Choose Makes'D?</h2>
+                <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-6">
+                    At Makes'D, we don't just wrap food; we craft experiences. We have redefined the traditional
+                    shawarma by fusing authentic flavors with a modern, gourmet twist.
+                </p>
+
+                <div class="space-y-4 mb-8">
+                    <div class="flex gap-3">
+                        <div class="shrink-0 mt-1">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-1">Premium Quality</h3>
+                            <p class="text-sm sm:text-base text-zinc-400">We use 100% fresh Paneer and exotic
+                                vegetables, ensuring every bite is protein-packed and flavorful.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <div class="shrink-0 mt-1">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-1">Signature Techniques</h3>
+                            <p class="text-sm sm:text-base text-zinc-400">From our BBQ-grilled Paneer Tikka to our
+                                unique "Bring Your Own Bag" concept, we offer customization you won't find anywhere
+                                else.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <div class="shrink-0 mt-1">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-1">The Perfect Crunch</h3>
+                            <p class="text-sm sm:text-base text-zinc-400">Our signature 6-inch, 8-inch, and Mini rolls
+                                are toasted to perfection, balanced with our secret house-made sauces.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Category Section -->
+            <div class="mt-8 sm:mt-10 w-full px-4 sm:px-0">
+                <div class="flex flex-col items-center mb-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-yellow-500/50"></div>
+                        <span class="text-yellow-500 text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em]">Our
+                            Menu</span>
+                        <div class="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-yellow-500/50"></div>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Explore Our Offerings</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-5xl mx-auto">
+                    <!-- Row 1: Combos & Pizza -->
+                    <!-- Combos -->
+                    <a href="#combos"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="big_bites_combo_new.jpg"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="package" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Combos</span>
+                    </a>
+
+                    <!-- Pizza -->
+                    <a href="#pizza"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="pizza_shawarma_1767894005415.png"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="pizza" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Pizza</span>
+                    </a>
+
+                    <!-- Row 2: Shawarmas (Broad) -->
+                    <!-- Shawarmas -->
+                    <a href="#menu"
+                        class="col-span-2 relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="zinger_paneer_shawarma.png"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="sandwich" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-base font-bold text-white group-hover:text-yellow-400 transition-colors tracking-wide">Signature
+                            Shawarmas</span>
+                    </a>
+
+                    <!-- Row 3: Fries & Mini Shawarma -->
+                    <!-- Fries -->
+                    <a href="#fries"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="peri_peri_fries_1767893984672.png"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="utensils-crossed" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Fries</span>
+                    </a>
+
+                    <!-- Mini Shawarma -->
+                    <a href="#mini"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="traditional_paneer_shawarma.png"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="sandwich" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Mini
+                            Shawarma</span>
+                    </a>
+
+                    <!-- Row 4: Jumbo Shawarma & Extras & Dips -->
+                    <!-- Jumbo Shawarma -->
+                    <a href="#jumbo"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="zinger_paneer_shawarma.png"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="sandwich" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Jumbo
+                            Shawarma</span>
+                    </a>
+
+                    <!-- Extras & Dips -->
+                    <a href="#extras"
+                        class="relative flex flex-col items-center justify-end gap-2 p-4 h-32 rounded-2xl border border-zinc-800 hover:border-yellow-500/40 transition-all group overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&q=80&w=400"
+                            class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                        <div
+                            class="relative w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors backdrop-blur-sm">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-yellow-500"></i>
+                        </div>
+                        <span
+                            class="relative text-sm font-semibold text-white group-hover:text-yellow-400 transition-colors">Extras
+                            & Dips</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Combos Section -->
+    <section id="combos" class="py-16 sm:py-24 relative bg-zinc-950/50 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-white tracking-tight mb-2">Value Combos</h2>
+                    <p class="text-base sm:text-lg text-zinc-400">Maximize your meal. Maximize your savings.</p>
+                </div>
+                <div
+                    class="flex items-center gap-2 text-yellow-500 text-xs sm:text-sm font-medium bg-yellow-500/10 px-3 py-1.5 rounded-full border border-yellow-500/20 self-start md:self-auto">
+                    <i data-lucide="sparkles" class="w-3 h-3 sm:w-4 sm:h-4"></i> Best Deals
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Big Bites -->
+                <div
+                    class="rounded-3xl bg-zinc-900 border border-zinc-800 relative overflow-hidden group hover:border-yellow-500/40 transition-all shadow-lg flex flex-col">
+                    <div class="h-48 sm:h-56 w-full overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10"></div>
+                        <img src="big_bites_combo.jpg" alt="Feast"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute top-4 right-4 z-20 bg-yellow-500 text-black text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full uppercase tracking-wide shadow-md">
+                            Save 115</div>
+                    </div>
+                    <div class="p-5 sm:p-8 pt-2 flex-1 flex flex-col">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-1">The Big Bites Combo</h3>
+                        <span class="text-xs sm:text-sm text-zinc-500 mb-3 sm:mb-4 block">Serves 4 • Family Feast</span>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Pizza Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Smokey Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Chipotle Cheese Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Peri Peri Masala Fries</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Salted Mix Herb Fries</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>3 Choice Dips</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>4 Goli Sodas</span>
+                            </li>
+                        </ul>
+                        <div class="flex items-end justify-between mt-auto">
+                            <div>
+                                <span class="text-xs sm:text-sm text-zinc-500 line-through mr-2">₹714</span>
+                                <span class="text-2xl sm:text-3xl font-semibold text-white">₹599</span>
+                            </div>
+                            <button onclick="addToCart('Big Bites Combo', 599)"
+                                class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duo Delight -->
+                <div
+                    class="rounded-3xl bg-zinc-900 border border-zinc-800 relative overflow-hidden group hover:border-yellow-500/40 transition-all shadow-lg flex flex-col">
+                    <div class="h-48 sm:h-56 w-full overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10"></div>
+                        <img src="duo_delight_combo.png" alt="Duo Meal"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute top-4 right-4 z-20 bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full uppercase tracking-wide">
+                            Save 90</div>
+                    </div>
+                    <div class="p-5 sm:p-8 pt-2 flex-1 flex flex-col">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-1">Duo Delight Combo</h3>
+                        <span class="text-xs sm:text-sm text-zinc-500 mb-3 sm:mb-4 block">Serves 2 • Perfect Date</span>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Pizza Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Smokey Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Peri Peri Masala Fries</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>2 Flavorful Dips</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>2 Goli Sodas</span>
+                            </li>
+                        </ul>
+                        <div class="flex items-end justify-between mt-auto">
+                            <div>
+                                <span class="text-xs sm:text-sm text-zinc-500 line-through mr-2">₹339</span>
+                                <span class="text-2xl sm:text-3xl font-semibold text-white">₹349</span>
+                            </div>
+                            <button onclick="addToCart('Duo Delight Combo', 349)"
+                                class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-4 sm:mt-6">
+                <!-- Paneer Pizza Combo -->
+                <div
+                    class="rounded-3xl bg-zinc-900 border border-zinc-800 relative overflow-hidden group hover:border-yellow-500/40 transition-all shadow-lg flex flex-col">
+                    <div class="h-48 sm:h-56 w-full overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10"></div>
+                        <img src="paneer_pizza_combo.png" alt="Pizza Combo"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute top-4 right-4 z-20 bg-green-500 text-black text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full uppercase tracking-wide shadow-md">
+                            Save 50</div>
+                    </div>
+                    <div class="p-5 sm:p-8 pt-2 flex-1 flex flex-col">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-1">Paneer Pizza Combo</h3>
+                        <span class="text-xs sm:text-sm text-zinc-500 mb-3 sm:mb-4 block">For 1 • Fusion Favorite</span>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>6-inch Pizza Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>Spicy Peri Peri Masala Fries</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>2 Dips</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Goli Soda</span>
+                            </li>
+                        </ul>
+                        <div class="flex items-end justify-between mt-auto">
+                            <div>
+                                <span class="text-xs sm:text-sm text-zinc-500 line-through mr-2">₹299</span>
+                                <span class="text-2xl sm:text-3xl font-semibold text-white">₹249</span>
+                            </div>
+                            <button onclick="addToCart('Paneer Pizza Combo', 299)"
+                                class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smokey Delight Combo -->
+                <div
+                    class="rounded-3xl bg-zinc-900 border border-zinc-800 relative overflow-hidden group hover:border-yellow-500/40 transition-all shadow-lg flex flex-col">
+                    <div class="h-48 sm:h-56 w-full overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10"></div>
+                        <img src="smokey_delight_combo_new.jpg" alt="Smokey Combo"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div
+                            class="absolute top-4 right-4 z-20 bg-yellow-500 text-black text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full uppercase tracking-wide shadow-md">
+                            Save 51</div>
+                    </div>
+                    <div class="p-5 sm:p-8 pt-2 flex-1 flex flex-col">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-1">Smokey Delight Combo</h3>
+                        <span class="text-xs sm:text-sm text-zinc-500 mb-3 sm:mb-4 block">For 1 • Top Seller</span>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Smokey Paneer Shawarma</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>Salted & Mix Herb Fries</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>2 Killer Dips</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-zinc-300">
+                                <i data-lucide="check" class="w-4 h-4 text-yellow-500 mt-0.5 shrink-0"></i>
+                                <span>1 Goli Soda</span>
+                            </li>
+                        </ul>
+                        <div class="flex items-end justify-between mt-auto">
+                            <div>
+                                <span class="text-xs sm:text-sm text-zinc-500 line-through mr-2">₹250</span>
+                                <span class="text-2xl sm:text-3xl font-semibold text-white">₹199</span>
+                            </div>
+                            <button onclick="addToCart('Smokey Delight Combo', 199)"
+                                class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 sm:py-20 bg-zinc-900/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-2">Signature Shawarmas</h2>
+            <p class="text-base sm:text-lg text-zinc-400 mb-8 sm:mb-10">The classic 6-inch size, loaded with flavor.</p>
+
+            <div
+                class="space-y-0 border-2 border-zinc-800/60 rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-zinc-900/50 to-zinc-900/30 backdrop-blur-sm divide-y divide-zinc-800/40">
+                <!-- Traditional - ₹90 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="traditional_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Traditional Paneer</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹90</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">The original recipe that started it all.</p>
+                        <button onclick="addToCart('Traditional Paneer Shawarma', 90)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Smokey - ₹110 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="smokey_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Smokey Paneer Shawarma</h3>
+                                <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider mt-1 w-fit border border-yellow-500/20 px-1.5 rounded">Best
+                                    Seller</span>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹110</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Deep wood-smoke flavor infused into fresh
+                            paneer cubes.</p>
+                        <button onclick="addToCart('Smokey Paneer Shawarma', 110)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Salsa Cheese - ₹110 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="salsa_cheese_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Salsa Cheese Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹110</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Tangy Mexican twist with a cheesy finish.</p>
+                        <button onclick="addToCart('Salsa Cheese Shawarma', 110)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Honey Mustard - ₹110 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="honey_mustard_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Honey Mustard Cheese</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹110</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">The perfect balance of sweet and sharp.</p>
+                        <button onclick="addToCart('Honey Mustard Cheese Shawarma', 110)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sweet Onion - ₹110 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="sweet_onion_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Sweet Onion Cheese</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹110</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Caramelized notes with a creamy texture.</p>
+                        <button onclick="addToCart('Sweet Onion Cheese Shawarma', 110)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kadhai - ₹120 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="makhani_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Kadhai Paneer Cheese</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹120</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Bold, spicy, and tangy street-style flavors.
+                        </p>
+                        <button onclick="addToCart('Kadhai Paneer Cheese Shawarma', 120)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BBQ Mint - ₹120 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="bbq_mint_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">BBQ Mint Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹120</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">A refreshing yet smoky fusion of BBQ and
+                            fresh mint.</p>
+                        <button onclick="addToCart('BBQ Mint Shawarma', 120)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- South West Chipotle - ₹120 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="chipotle_cheese_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">South West Chipotle Cheese
+                                </h3>
+                                <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider mt-1 w-fit border border-yellow-500/20 px-1.5 rounded">Best
+                                    Seller</span>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹120</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Smoky peppers and creamy melted cheese.</p>
+                        <button onclick="addToCart('South West Chipotle Cheese Shawarma', 120)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Makhani - ₹130 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="makhani_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Makhani Paneer Cheese</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹130</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Rich, buttery makhani gravy meets melted
+                            cheese wrapped in soft pita.</p>
+                        <button onclick="addToCart('Makhani Paneer Cheese Shawarma', 130)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Royal - ₹140 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="royal_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Royal Paneer Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹140</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Loaded with exotic veggies and a premium
+                            house sauce blend for a regal taste.</p>
+                        <button onclick="addToCart('Royal Paneer Shawarma', 140)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tikka - ₹150 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="paneer_tikka_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Paneer Tikka Shawarma</h3>
+                                <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider mt-1 w-fit border border-yellow-500/20 px-1.5 rounded">Best
+                                    Seller</span>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹150</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Authentic BBQ-charred paneer marinated in
+                            traditional tikka spices.</p>
+                        <button onclick="addToCart('Paneer Tikka Shawarma', 150)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zinger - ₹160 -->
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0 bg-zinc-800">
+                        <img src="zinger_paneer_shawarma.png"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Zinger Paneer Shawarma</h3>
+                                <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider mt-1 w-fit border border-yellow-500/20 px-1.5 rounded">Best
+                                    Seller</span>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹160</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-1">Extra crunchy paneer with a spicy, zesty
+                            punch. A crunch in every bite.</p>
+                        <button onclick="addToCart('Zinger Paneer Shawarma', 160)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Shawarma Section -->
+            <div id="mini"
+                class="mt-12 mb-6 rounded-3xl overflow-hidden h-48 sm:h-64 relative group border border-zinc-800/50">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent z-10"></div>
+                <img src="traditional_paneer_shawarma.png" alt="Mini Shawarma"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute bottom-6 left-6 z-20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-yellow-500 rounded-lg text-black">
+                            <i data-lucide="sandwich" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">Mini Shawarma for Trial
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-zinc-300">4 inch | Pocket-friendly | Full Makes'D Flavour</p>
+                </div>
+            </div>
+
+            <div
+                class="space-y-0 border-2 border-zinc-800/60 rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-zinc-900/50 to-zinc-900/30 backdrop-blur-sm divide-y divide-zinc-800/40">
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Traditional Paneer Mini
+                                    Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Classic Indian spices, soft paneer.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹49</span>
+                        </div>
+                        <button onclick="addToCart('Traditional Paneer Mini Shawarma', 49)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Smokey Paneer Mini Shawarma
+                                </h3>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <p class="text-xs text-zinc-500">Char-grilled smoky paneer with signature sauce.</p>
+                                    <span
+                                        class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider border border-yellow-500/20 px-1.5 py-0.5 rounded shrink-0">Best
+                                        Seller</span>
+                                </div>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹69</span>
+                        </div>
+                        <button onclick="addToCart('Smokey Paneer Mini Shawarma', 69)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Salsa Cheese Mini Shawarma
+                                </h3>
+                                <p class="text-xs text-zinc-500 mt-1">Tangy salsa & melted cheese.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹69</span>
+                        </div>
+                        <button onclick="addToCart('Salsa Cheese Mini Shawarma', 69)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Honey Mustard Cheese Mini
+                                    Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Sweet-sharp honey mustard flavour.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹69</span>
+                        </div>
+                        <button onclick="addToCart('Honey Mustard Cheese Mini Shawarma', 69)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Sweet Onion Cheese Mini
+                                    Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Caramelised onion with cheesy richness.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹69</span>
+                        </div>
+                        <button onclick="addToCart('Sweet Onion Cheese Mini Shawarma', 69)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">South West Chipotle Cheese
+                                    Mini Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Spicy chipotle kick with creamy cheese.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹79</span>
+                        </div>
+                        <button onclick="addToCart('South West Chipotle Cheese Mini Shawarma', 79)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">BBQ Mint Mini Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Smoky BBQ with refreshing mint.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹79</span>
+                        </div>
+                        <button onclick="addToCart('BBQ Mint Mini Shawarma', 79)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Kadhai Paneer Cheese Mini
+                                    Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Bold kadhai masala punch.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹79</span>
+                        </div>
+                        <button onclick="addToCart('Kadhai Paneer Cheese Mini Shawarma', 79)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Makhani Paneer Cheese Mini
+                                    Shawarma</h3>
+                                <p class="text-xs text-zinc-500 mt-1">Creamy, buttery makhani taste.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹89</span>
+                        </div>
+                        <button onclick="addToCart('Makhani Paneer Cheese Mini Shawarma', 89)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Royal Paneer Mini Shawarma
+                                </h3>
+                                <p class="text-xs text-zinc-500 mt-1">Loaded, rich & royal with exotic vegetables.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹99</span>
+                        </div>
+                        <button onclick="addToCart('Royal Paneer Mini Shawarma', 99)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Paneer Tikka Mini Shawarma
+                                </h3>
+                                <p class="text-xs text-zinc-500 mt-1">Authentic BBQ paneer tikka.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹109</span>
+                        </div>
+                        <button onclick="addToCart('Paneer Tikka Mini Shawarma', 109)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Zinger Paneer Mini Shawarma
+                                </h3>
+                                <p class="text-xs text-zinc-500 mt-1">Crispy, spicy & addictive.</p>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹119</span>
+                        </div>
+                        <button onclick="addToCart('Zinger Paneer Mini Shawarma', 119)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jumbo Shawarma Section -->
+            <div id="jumbo"
+                class="mt-12 mb-6 rounded-3xl overflow-hidden h-48 sm:h-64 relative group border border-zinc-800/50">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent z-10"></div>
+                <img src="zinger_paneer_shawarma.png" alt="Jumbo Shawarma"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute bottom-6 left-6 z-20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-yellow-500 rounded-lg text-black">
+                            <i data-lucide="sandwich" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">Jumbo Shawarma (8 inch)
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-zinc-300">Extra large for the extra hungry</p>
+                </div>
+            </div>
+
+            <div
+                class="space-y-0 border-2 border-zinc-800/60 rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-zinc-900/50 to-zinc-900/30 backdrop-blur-sm divide-y divide-zinc-800/40">
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Traditional Paneer Jumbo Shawarma
+                            </h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹120</span>
+                        </div>
+                        <button onclick="addToCart('Traditional Paneer Jumbo Shawarma', 120)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <h3 class="text-base sm:text-lg font-medium text-zinc-200">Smokey Paneer Jumbo Shawarma
+                                </h3>
+                                <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider mt-1 w-fit border border-yellow-500/20 px-1.5 py-0.5 rounded">Best
+                                    Seller</span>
+                            </div>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹140</span>
+                        </div>
+                        <button onclick="addToCart('Smokey Paneer Jumbo Shawarma', 140)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Salsa Cheese Jumbo Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹140</span>
+                        </div>
+                        <button onclick="addToCart('Salsa Cheese Jumbo Shawarma', 140)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Honey Mustard Cheese Jumbo
+                                Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹140</span>
+                        </div>
+                        <button onclick="addToCart('Honey Mustard Cheese Jumbo Shawarma', 140)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Sweet Onion Cheese Jumbo Shawarma
+                            </h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹140</span>
+                        </div>
+                        <button onclick="addToCart('Sweet Onion Cheese Jumbo Shawarma', 140)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">South West Chipotle Cheese Jumbo
+                                Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹150</span>
+                        </div>
+                        <button onclick="addToCart('South West Chipotle Cheese Jumbo Shawarma', 150)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">BBQ Mint Jumbo Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹150</span>
+                        </div>
+                        <button onclick="addToCart('BBQ Mint Jumbo Shawarma', 150)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Kadhai Paneer Cheese Jumbo
+                                Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹150</span>
+                        </div>
+                        <button onclick="addToCart('Kadhai Paneer Cheese Jumbo Shawarma', 150)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Makhani Paneer Cheese Jumbo
+                                Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹160</span>
+                        </div>
+                        <button onclick="addToCart('Makhani Paneer Cheese Jumbo Shawarma', 160)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Royal Paneer Jumbo Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹170</span>
+                        </div>
+                        <button onclick="addToCart('Royal Paneer Jumbo Shawarma', 170)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Paneer Tikka Jumbo Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹180</span>
+                        </div>
+                        <button onclick="addToCart('Paneer Tikka Jumbo Shawarma', 180)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="group flex gap-4 p-3 sm:p-4 rounded-2xl hover:bg-zinc-900 transition-colors border border-transparent hover:border-zinc-800">
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-base sm:text-lg font-medium text-zinc-200">Zinger Paneer Jumbo Shawarma</h3>
+                            <span class="text-lg sm:text-xl font-semibold text-yellow-500">₹190</span>
+                        </div>
+                        <button onclick="addToCart('Zinger Paneer Jumbo Shawarma', 190)"
+                            class="mt-3 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-black text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Pizza & Sides Grid -->
+    <section class="py-16 sm:py-20 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10">
+
+                <!-- Pizza Shawarmas -->
+                <div id="pizza" class="lg:col-span-1">
+                    <div class="mb-6 rounded-xl overflow-hidden h-40 relative group">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent opacity-80 z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=600"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
+                            <div class="p-1.5 bg-yellow-500 rounded text-black">
+                                <i data-lucide="pizza" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white">Pizza Paneer</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zinc-400 mb-6 px-1">Open-faced fusion delights topped with premium
+                        mozzarella.</p>
+                    <div
+                        class="space-y-0 border-2 border-zinc-800/60 rounded-2xl p-4 bg-gradient-to-br from-zinc-900/50 to-zinc-900/30 backdrop-blur-sm divide-y divide-zinc-800/40">
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Paneer Pizza Shawarma</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹130</span>
+                                <button onclick="addToCart('Paneer Pizza Shawarma', 130)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Paneer Pizza Capsicum</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹140</span>
+                                <button onclick="addToCart('Paneer Pizza Capsicum', 140)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Pizza Paneer Corn</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹150</span>
+                                <button onclick="addToCart('Pizza Paneer Corn', 150)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Pizza Paneer Onion</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹150</span>
+                                <button onclick="addToCart('Pizza Paneer Onion', 150)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Pizza Paneer Capsicum</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹150</span>
+                                <button onclick="addToCart('Pizza Paneer Capsicum', 150)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-base text-zinc-200 font-medium">Makes'D Special Pizza <span
+                                    class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider ml-1 border border-yellow-500/20 px-1.5 py-0.5 rounded">Best
+                                    Seller</span></span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-semibold text-lg">₹159</span>
+                                <button onclick="addToCart('Makes\'D Special Pizza', 159)"
+                                    class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fries & Salads -->
+                <div id="fries" class="lg:col-span-1">
+                    <div class="mb-10">
+                        <div class="mb-6 rounded-xl overflow-hidden h-40 relative group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent opacity-80 z-10">
+                            </div>
+                            <img src="peri_peri_fries_1767893984672.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
+                                <div class="p-1.5 bg-yellow-500 rounded text-black">
+                                    <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white">Makes'D Fries</h3>
+                            </div>
+                        </div>
+                        <div
+                            class="space-y-0 border-2 border-zinc-800/60 rounded-2xl p-4 bg-gradient-to-br from-zinc-900/50 to-zinc-900/30 backdrop-blur-sm divide-y divide-zinc-800/40">
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-base text-zinc-200 font-medium">Salted Fries</span>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-yellow-500 font-semibold text-lg">₹60</span>
+                                    <button onclick="addToCart('Salted Fries', 60)"
+                                        class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-base text-zinc-200 font-medium">Peri Peri Fries</span>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-yellow-500 font-semibold text-lg">₹70</span>
+                                    <button onclick="addToCart('Peri Peri Fries', 70)"
+                                        class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-base text-zinc-200 font-medium">Makes'D Special Funkey Fries <span
+                                        class="text-yellow-500 text-[10px] font-bold uppercase tracking-wider ml-1 border border-yellow-500/20 px-1.5 py-0.5 rounded">Best
+                                        Seller</span></span>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-yellow-500 font-semibold text-lg">₹99</span>
+                                    <button onclick="addToCart('Makes\'D Special Funkey Fries', 99)"
+                                        class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-3 mb-4 px-1">
+                            <i data-lucide="leaf" class="w-5 h-5 text-green-500"></i>
+                            <h3 class="text-lg font-semibold text-white">Healthy Salads</h3>
+                        </div>
+                        <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex gap-4">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=150"
+                                class="w-20 h-20 object-cover rounded-lg">
+                            <div>
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="text-base font-medium text-white">Protein Paneer Salad</h4>
+                                    <span class="text-yellow-500 font-semibold text-sm">₹149</span>
+                                </div>
+                                <p class="text-xs text-zinc-500 line-clamp-2">100g Paneer. Choose any flavor profile.
+                                    High protein & guilt-free.</p>
+                                <button onclick="addToCart('Protein Paneer Salad', 149)"
+                                    class="mt-2 px-4 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded-lg transition-colors w-full">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BYOB & Extras -->
+                <div id="extras" class="lg:col-span-1 flex flex-col gap-6">
+                    <!-- BYOB Card -->
+                    <div
+                        class="p-6 rounded-2xl bg-gradient-to-b from-yellow-500/10 to-zinc-900 border border-yellow-500/20 relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&q=80&w=400"
+                            class="absolute top-0 right-0 w-32 h-32 object-cover opacity-10 rounded-bl-full translate-x-4 -translate-y-4">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-500"></i>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white">Bring Your Own Bag</h3>
+                            </div>
+                            <p class="text-sm sm:text-base text-zinc-400 mb-4">Bring your favorite wafers or chips! We
+                                load them with fresh paneer, exotic vegetables, and sauces.</p>
+                            <div
+                                class="text-base sm:text-lg font-medium text-white bg-zinc-950/50 p-3 rounded-lg text-center border border-dashed border-zinc-700">
+                                Price: ₹2 <span class="text-xs sm:text-sm text-zinc-500 font-normal">Per Gram of
+                                    Chips</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dips -->
+                    <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base sm:text-lg font-semibold text-white">Gourmet Dips</h3>
+                            <span class="text-yellow-500 font-semibold text-xs sm:text-sm">₹25 each</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <button onclick="addToCart('Sweet Onion Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Sweet
+                                Onion</button>
+                            <button onclick="addToCart('South West Chipotle Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">South
+                                West
+                                Chipotle</button>
+                            <button onclick="addToCart('Tandoori Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Tandoori
+                            </button>
+                            <button onclick="addToCart('Plain Mayo Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Plain
+                                Mayo
+                            </button>
+                            <button onclick="addToCart('Cheesy Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Cheesy
+                            </button>
+                            <button onclick="addToCart('Honey Mustard Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Honey
+                                Mustard</button>
+                            <button onclick="addToCart('Salsa Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Salsa
+                            </button>
+                            <button onclick="addToCart('BBQ Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">BBQ</button>
+                            <button onclick="addToCart('Continental Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">
+                                Continental</button>
+                            <button onclick="addToCart('Thousand Island Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Thousand
+                                Island</button>
+                            <button onclick="addToCart('Tomato Ketchup', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Tomato
+                                Ketchup</button>
+                            <button onclick="addToCart('Hot & Spicy Garlic Dip', 25)"
+                                class="text-xs sm:text-sm text-zinc-300 bg-zinc-800/50 hover:bg-yellow-500 hover:text-black px-3 py-2 rounded-lg transition-colors cursor-pointer">Hot
+                                &
+                                Spicy Garlic</button>
+                        </div>
+                    </div>
+
+                    <!-- Add ons -->
+                    <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
+                        <h3 class="text-base sm:text-lg font-semibold text-white mb-3">Something Extra for Extra Maze
+                        </h3>
+                        <div class="space-y-2 text-sm sm:text-base">
+                            <div class="flex justify-between items-center">
+                                <span class="text-zinc-400">Extra Hot Spicy Garlic for extra spicy</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white">₹10</span>
+                                    <button onclick="addToCart('Extra Hot Spicy Garlic', 10)"
+                                        class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-zinc-400">Extra Paneer for extra maze</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white">₹20</span>
+                                    <button onclick="addToCart('Extra Paneer', 20)"
+                                        class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-zinc-400">Extra Cheese for extra cheesy</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white">₹20</span>
+                                    <button onclick="addToCart('Extra Cheese', 20)"
+                                        class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bread Options -->
+                        <div class="mt-6 pt-6 border-t border-zinc-800">
+                            <h4 class="text-base font-semibold text-white mb-3">Bread Options</h4>
+                            <p class="text-xs text-zinc-400 mb-3 italic">Upgrade your wrap, upgrade your shawarma
+                                experience.</p>
+                            <div class="space-y-2 text-sm sm:text-base">
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-400">Classic Pita Bread</span>
+                                    <span class="text-white">Default</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-400">Tortilla Wrap</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-white">+₹10</span>
+                                        <button onclick="addToCart('Tortilla Wrap Upgrade', 10)"
+                                            class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-400">Brown Bread</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-white">+₹10</span>
+                                        <button onclick="addToCart('Brown Bread Upgrade', 10)"
+                                            class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-400">Laccha Paratha</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-white">+₹30</span>
+                                        <button onclick="addToCart('Laccha Paratha Upgrade', 30)"
+                                            class="px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-black text-xs font-semibold rounded transition-colors">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 bg-black py-8 sm:py-12">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+            <!-- Logo Section -->
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <img src="logo removed.png" alt="Makes'D Logo" class="h-16 w-auto object-contain opacity-80">
+            </div>
+
+            <!-- Contact Information -->
+            <div class="flex flex-col gap-4 text-center md:text-left items-center md:items-start">
+                <h3 class="text-base font-semibold text-white">Contact Us</h3>
+                <div class="flex flex-col gap-2 text-sm text-zinc-400">
+                    <a href="https://wa.me/919669710806" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-2 hover:text-yellow-500 transition-colors justify-center md:justify-start">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>WhatsApp: +91 96697 10806</span>
+                    </a>
+                    <a href="mailto:makesdbytanmay@gmail.com"
+                        class="flex items-center gap-2 hover:text-yellow-500 transition-colors justify-center md:justify-start">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>makesdbytanmay@gmail.com</span>
+                    </a>
+                    <a href="https://g.page/r/CRxkx3HdRWY9EBM/review" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-2 hover:text-yellow-500 transition-colors justify-center md:justify-start">
+                        <i data-lucide="star" class="w-4 h-4"></i>
+                        <span>Rate us on Google</span>
+                    </a>
+                    <a href="https://www.instagram.com/makes.delicious?igsh=b2dqamg0Nmx4bHlz" target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2 hover:text-yellow-500 transition-colors justify-center md:justify-start">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>Follow us on Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Delivery Platforms -->
+            <div class="flex flex-col gap-4 text-center md:text-left items-center md:items-start">
+                <h3 class="text-base font-semibold text-white">Order Online</h3>
+                <div class="flex flex-col gap-2 text-sm text-zinc-400">
+                    <a href="https://zomato.onelink.me/xqzv/b5khygym" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-2 hover:text-yellow-500 transition-colors justify-center md:justify-start">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Order from Makes D on Zomato</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="flex flex-col items-center md:items-end gap-1">
+                <p class="text-sm text-zinc-600">© 2024 Makes'D Shawarmas. All rights reserved.</p>
+                <p class="text-xs text-zinc-700">Website by <a href="https://www.zaaykatech.com" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-yellow-500 hover:text-yellow-400 transition-colors">ZaayKaTech</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 flex flex-col-reverse gap-3 z-50">
+        <!-- Back to Top Button -->
+        <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-zinc-900 border border-zinc-800 hover:border-yellow-500/40 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-500 translate-y-20 opacity-0 pointer-events-none group">
+            <i data-lucide="arrow-up" class="w-5 h-5 sm:w-6 sm:h-6 group-hover:text-yellow-400 transition-colors"></i>
+        </button>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar"
+        class="fixed inset-y-0 right-0 w-full sm:w-96 bg-zinc-950 border-l border-zinc-800 transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+        <div class="p-4 sm:p-6 border-b border-zinc-800 flex items-center justify-between">
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-zinc-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4 sm:p-6">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="p-4 sm:p-6 border-t border-zinc-800 space-y-4">
+            <div class="flex justify-between items-center text-lg font-semibold">
+                <span class="text-zinc-300">Total:</span>
+                <span id="cartTotal" class="text-yellow-500">₹0</span>
+            </div>
+            <button onclick="proceedToCheckout()"
+                class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 sm:py-4 rounded-xl transition-colors">
+                Proceed to Checkout
+            </button>
+            <button onclick="clearCart()"
+                class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-2 sm:py-3 rounded-xl transition-colors">
+                Clear Cart
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div
+                class="p-4 sm:p-6 border-b border-zinc-800 flex items-center justify-between sticky top-0 bg-zinc-950 z-10">
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Checkout</h2>
+                <button onclick="closeCheckout()" class="text-zinc-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-6">
+                <!-- Order Summary -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Order Summary</h3>
+                    <div id="checkoutItems" class="space-y-2 text-sm">
+                        <!-- Items will be inserted here -->
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-zinc-800 flex justify-between text-lg font-bold">
+                        <span class="text-white">Total:</span>
+                        <span id="checkoutTotal" class="text-yellow-500">₹0</span>
+                    </div>
+
+                    <!-- Delivery Information -->
+                    <div class="mt-4 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+                        <div class="flex items-start gap-2 mb-2">
+                            <i data-lucide="truck" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-green-400">Free Delivery!</p>
+                                <p class="text-xs text-zinc-300 mt-1">On orders above ₹499 or within 2km</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2 mt-3 pt-3 border-t border-green-500/20">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-yellow-500 mt-0.5 shrink-0"></i>
+                            <div>
+                                <p class="text-xs text-zinc-300">
+                                    <span class="font-semibold text-yellow-400">For other locations:</span> Delivery
+                                    charges will be confirmed on WhatsApp
+                                </p>
+                                <p class="text-xs text-zinc-400 mt-1">
+                                    💡 Please share your live location on WhatsApp for easy delivery
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Details Form -->
+                <form id="checkoutForm" class="space-y-4">
+                    <h3 class="text-lg font-semibold text-white">Order Details</h3>
+
+                    <!-- Order Type Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-3">Order Type *</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="selectOrderType('dine-in')" id="btn-dine-in"
+                                class="order-type-btn px-4 py-3 rounded-lg border-2 border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-yellow-500 hover:text-yellow-500 transition-all text-sm font-semibold">
+                                <i data-lucide="utensils" class="w-4 h-4 mx-auto mb-1"></i>
+                                Dine In
+                            </button>
+                            <button type="button" onclick="selectOrderType('takeaway')" id="btn-takeaway"
+                                class="order-type-btn px-4 py-3 rounded-lg border-2 border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-yellow-500 hover:text-yellow-500 transition-all text-sm font-semibold">
+                                <i data-lucide="shopping-bag" class="w-4 h-4 mx-auto mb-1"></i>
+                                Take Away
+                            </button>
+                            <button type="button" onclick="selectOrderType('delivery')" id="btn-delivery"
+                                class="order-type-btn px-4 py-3 rounded-lg border-2 border-yellow-500 bg-yellow-500/10 text-yellow-500 transition-all text-sm font-semibold">
+                                <i data-lucide="truck" class="w-4 h-4 mx-auto mb-1"></i>
+                                Delivery
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-2">Name *</label>
+                        <input type="text" id="customerName" required
+                            class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-2">Phone Number *</label>
+                        <input type="tel" id="customerPhone" required pattern="[0-9]{10}" maxlength="10"
+                            placeholder="10 digit mobile number"
+                            class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500">
+                    </div>
+
+                    <!-- Table Number (Dine In only) -->
+                    <div id="dineInFields" style="display: none;">
+                        <label class="block text-sm font-medium text-zinc-300 mb-2">Table Number *</label>
+                        <input type="text" id="tableNumber" placeholder="e.g., T1, T2, etc."
+                            class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500">
+                    </div>
+
+                    <!-- Delivery Fields -->
+                    <div id="deliveryFields">
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-2">Delivery Address *</label>
+                            <textarea id="customerAddress" rows="3"
+                                class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500"></textarea>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-zinc-300 mb-2">Landmark (Optional)</label>
+                            <input type="text" id="customerLandmark"
+                                class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-2">Special Instructions
+                            (Optional)</label>
+                        <textarea id="customerInstructions" rows="2"
+                            class="w-full bg-zinc-900 border border-zinc-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500"></textarea>
+                    </div>
+                </form>
+
+                <!-- Payment Section -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 sm:p-6">
+                    <h3 class="text-lg font-semibold text-white mb-1 text-center">Pay via UPI</h3>
+                    <p class="text-xs text-zinc-500 text-center mb-4">UPI: 9669710806-0@airtel</p>
+
+                    <!-- UPI App Buttons -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <!-- Google Pay -->
+                        <button onclick="openUPIPayment('gpay')"
+                            class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-white/5 border border-zinc-700 hover:border-blue-400 hover:bg-blue-500/10 transition-all group">
+                            <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
+                                    fill="#FFC107" />
+                                <path
+                                    d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"
+                                    fill="#FF3D00" />
+                                <path
+                                    d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"
+                                    fill="#4CAF50" />
+                                <path
+                                    d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"
+                                    fill="#1976D2" />
+                            </svg>
+                            <span
+                                class="text-sm font-semibold text-zinc-200 group-hover:text-blue-300 transition-colors">Google
+                                Pay</span>
+                        </button>
+
+                        <!-- PhonePe -->
+                        <button onclick="openUPIPayment('phonepe')"
+                            class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-white/5 border border-zinc-700 hover:border-purple-400 hover:bg-purple-500/10 transition-all group">
+                            <svg class="w-5 h-5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="24" r="24" fill="#5f259f" /><text x="24" y="30" text-anchor="middle"
+                                    font-size="20" fill="white" font-family="Arial" font-weight="bold">Pe</text>
+                            </svg>
+                            <span
+                                class="text-sm font-semibold text-zinc-200 group-hover:text-purple-300 transition-colors">PhonePe</span>
+                        </button>
+
+                        <!-- Paytm -->
+                        <button onclick="openUPIPayment('paytm')"
+                            class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-white/5 border border-zinc-700 hover:border-sky-400 hover:bg-sky-500/10 transition-all group">
+                            <svg class="w-5 h-5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="48" height="48" rx="8" fill="#00BAF2" /><text x="24" y="31"
+                                    text-anchor="middle" font-size="13" fill="white" font-family="Arial"
+                                    font-weight="bold">PAYTM</text>
+                            </svg>
+                            <span
+                                class="text-sm font-semibold text-zinc-200 group-hover:text-sky-300 transition-colors">Paytm</span>
+                        </button>
+
+                        <!-- Any UPI App -->
+                        <button onclick="openUPIPayment('upi')"
+                            class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-white/5 border border-zinc-700 hover:border-yellow-400 hover:bg-yellow-500/10 transition-all group">
+                            <svg class="w-5 h-5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="48" height="48" rx="8" fill="#f7941d" /><text x="24" y="31"
+                                    text-anchor="middle" font-size="16" fill="white" font-family="Arial"
+                                    font-weight="bold">UPI</text>
+                            </svg>
+                            <span
+                                class="text-sm font-semibold text-zinc-200 group-hover:text-yellow-300 transition-colors">Any
+                                UPI App</span>
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="flex items-center gap-3 my-4">
+                        <div class="flex-1 h-px bg-zinc-800"></div>
+                        <span class="text-xs text-zinc-600">or scan QR</span>
+                        <div class="flex-1 h-px bg-zinc-800"></div>
+                    </div>
+
+                    <!-- QR Code -->
+                    <img src="payment.jpeg" alt="Payment QR Code" class="w-full max-w-xs mx-auto rounded-lg">
+                    <p class="text-sm text-zinc-400 text-center mt-3">Scan this QR code to complete payment</p>
+
+                    <div class="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
+                        <p class="text-xs text-yellow-400 text-center font-semibold">
+                            📸 Please share payment proof screenshot on WhatsApp
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Place Order Button -->
+                <button onclick="placeOrder()"
+                    class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 rounded-xl transition-colors">
+                    Send Order to WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Back to Top Visibility Logic
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            } else {
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        // Toggle Quick Links Menu
+        function toggleQuickLinks() {
+            const items = document.getElementById('quickLinksItems');
+            const toggle = document.getElementById('quickLinksToggle');
+            const icon = toggle.querySelector('i');
+
+            if (items.classList.contains('opacity-0')) {
+                // Show menu
+                items.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+                items.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                // Hide menu
+                items.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                items.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // Shopping Cart Management
+        let cart = JSON.parse(localStorage.getItem('makesdCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('makesdCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            saveCart();
+            showAddedToCartFeedback();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            saveCart();
+        }
+
+        function updateQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(name);
+                } else {
+                    saveCart();
+                }
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                saveCart();
+            }
+        }
+
+        function getCartTotal() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        function updateCartUI() {
+            // Update badge
+            const badge = document.getElementById('cartBadge');
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (itemCount > 0) {
+                badge.textContent = itemCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Update cart items
+            const cartItemsContainer = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="text-center text-zinc-500 py-8">Your cart is empty</div>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => {
+                    const itemNameEscaped = item.name.replace(/'/g, "\\'");
+                    return `
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 mb-3">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <h4 class="text-white font-semibold">${item.name}</h4>
+                                <p class="text-yellow-500 font-semibold mt-1">₹${item.price}</p>
+                            </div>
+                            <button onclick="removeFromCart('${itemNameEscaped}')" class="text-red-500 hover:text-red-400">
+                                <i data-lucide="trash-2" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="updateQuantity('${itemNameEscaped}', -1)" class="bg-zinc-800 hover:bg-zinc-700 text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span class="text-white font-semibold w-8 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${itemNameEscaped}', 1)" class="bg-zinc-800 hover:bg-zinc-700 text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                            <span class="text-zinc-400 ml-auto">₹${item.price * item.quantity}</span>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+                lucide.createIcons();
+            }
+
+            // Update total
+            document.getElementById('cartTotal').textContent = `₹${getCartTotal()}`;
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            sidebar.classList.toggle('translate-x-full');
+            updateCartUI();
+        }
+
+        function showAddedToCartFeedback() {
+            const badge = document.getElementById('cartBadge');
+            badge.classList.add('animate-bounce');
+            setTimeout(() => badge.classList.remove('animate-bounce'), 500);
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Close cart sidebar
+            document.getElementById('cartSidebar').classList.add('translate-x-full');
+
+            // Show checkout modal
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Update checkout items
+            const checkoutItemsContainer = document.getElementById('checkoutItems');
+            checkoutItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex justify-between text-zinc-300">
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>₹${item.price * item.quantity}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('checkoutTotal').textContent = `₹${getCartTotal()}`;
+            lucide.createIcons();
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Order type state
+        let selectedOrderType = 'delivery'; // default
+
+        function selectOrderType(type) {
+            selectedOrderType = type;
+
+            // Update button styles
+            document.querySelectorAll('.order-type-btn').forEach(btn => {
+                btn.classList.remove('border-yellow-500', 'bg-yellow-500/10', 'text-yellow-500');
+                btn.classList.add('border-zinc-800', 'bg-zinc-900', 'text-zinc-400');
+            });
+
+            const selectedBtn = document.getElementById(`btn-${type}`);
+            selectedBtn.classList.remove('border-zinc-800', 'bg-zinc-900', 'text-zinc-400');
+            selectedBtn.classList.add('border-yellow-500', 'bg-yellow-500/10', 'text-yellow-500');
+
+            // Show/hide fields based on order type
+            const deliveryFields = document.getElementById('deliveryFields');
+            const dineInFields = document.getElementById('dineInFields');
+            const deliveryInfo = deliveryFields.closest('.space-y-4').previousElementSibling;
+            const addressField = document.getElementById('customerAddress');
+            const tableNumberField = document.getElementById('tableNumber');
+
+            if (type === 'delivery') {
+                deliveryFields.style.display = 'block';
+                dineInFields.style.display = 'none';
+                if (deliveryInfo && deliveryInfo.querySelector('[data-lucide="truck"]')) {
+                    deliveryInfo.style.display = 'block';
+                }
+                addressField.required = true;
+                tableNumberField.required = false;
+            } else if (type === 'dine-in') {
+                deliveryFields.style.display = 'none';
+                dineInFields.style.display = 'block';
+                if (deliveryInfo && deliveryInfo.querySelector('[data-lucide="truck"]')) {
+                    deliveryInfo.style.display = 'none';
+                }
+                addressField.required = false;
+                tableNumberField.required = true;
+            } else {
+                // takeaway
+                deliveryFields.style.display = 'none';
+                dineInFields.style.display = 'none';
+                if (deliveryInfo && deliveryInfo.querySelector('[data-lucide="truck"]')) {
+                    deliveryInfo.style.display = 'none';
+                }
+                addressField.required = false;
+                tableNumberField.required = false;
+            }
+
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        function placeOrder() {
+            // Validate form
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const landmark = document.getElementById('customerLandmark').value.trim();
+            const tableNumber = document.getElementById('tableNumber').value.trim();
+            const instructions = document.getElementById('customerInstructions').value.trim();
+
+            // Validate required fields based on order type
+            if (!name || !phone) {
+                alert('Please fill in all required fields (Name, Phone)');
+                return;
+            }
+
+            if (selectedOrderType === 'dine-in' && !tableNumber) {
+                alert('Please enter table number');
+                return;
+            }
+
+            if (selectedOrderType === 'delivery' && !address) {
+                alert('Please enter delivery address');
+                return;
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+
+            // Format WhatsApp message
+            const orderTypeEmoji = selectedOrderType === 'dine-in' ? '🍽️' : selectedOrderType === 'takeaway' ? '🛍️' : '🚚';
+            const orderTypeText = selectedOrderType === 'dine-in' ? 'Dine In' : selectedOrderType === 'takeaway' ? 'Take Away' : 'Delivery';
+
+            let message = `🛒 *New Order from ${name}*\n\n`;
+            message += `${orderTypeEmoji} *Order Type:* ${orderTypeText}\n`;
+            message += `📞 *Phone:* ${phone}\n`;
+            if (selectedOrderType === 'dine-in') {
+                message += `🪑 *Table Number:* ${tableNumber}\n`;
+            }
+            if (selectedOrderType === 'delivery') {
+                message += `📍 *Address:* ${address}\n`;
+                if (landmark) message += `🏠 *Landmark:* ${landmark}\n`;
+            }
+            if (instructions) message += `📝 *Instructions:* ${instructions}\n`;
+            message += `\n*Order Items:*\n`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} x ${item.quantity} - ₹${item.price * item.quantity}\n`;
+            });
+
+            message += `\n💰 *Total: ₹${getCartTotal()}*`;
+
+            // Send to WhatsApp
+            const whatsappUrl = `https://wa.me/919669710806?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Also prompt UPI payment
+            openUPIPayment('upi');
+
+            // Clear cart and close modal
+            cart = [];
+            saveCart();
+            closeCheckout();
+
+            // Reset form
+            document.getElementById('checkoutForm').reset();
+
+            alert('Order sent to WhatsApp! 🎉 Please complete your payment via UPI or the QR code, then share the screenshot on WhatsApp.');
+        }
+
+        // UPI Payment deep-link handler
+        function openUPIPayment(app) {
+            const total = getCartTotal();
+            const upiId = '9669710806-0@airtel';
+            const name = encodeURIComponent("Makes'D Shawarmas");
+            const note = encodeURIComponent('Order Payment');
+
+            let url;
+            if (app === 'gpay') {
+                url = `gpay://upi/pay?pa=${upiId}&pn=${name}&am=${total}&cu=INR&tn=${note}`;
+            } else if (app === 'phonepe') {
+                url = `phonepe://pay?pa=${upiId}&pn=${name}&am=${total}&cu=INR&tn=${note}`;
+            } else if (app === 'paytm') {
+                url = `paytmmp://pay?pa=${upiId}&pn=${name}&am=${total}&cu=INR&tn=${note}`;
+            } else {
+                // Generic UPI — works as a fallback on most Android devices
+                url = `upi://pay?pa=${upiId}&pn=${name}&am=${total}&cu=INR&tn=${note}`;
+            }
+
+            window.location.href = url;
+        }
+
+        // Initialize cart on page load
+        updateCartUI();
+    </script>
+
+</body>
+
+</html>
